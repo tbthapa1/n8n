@@ -18,7 +18,7 @@ Each provider has the same files in `src/providers/<id>/`:
 | `world.ts` | The seed of each tenant: IDs, names and seed records. Omit it when the provider has no seed (Google Sheets). |
 | `conformance.ts` | The conformance cases: requests as the n8n node sends them. |
 | `conformance-allowed.ts` | Known differences from the golden file, each with its reason. |
-| `__tests__/golden.json` | The recorded replies of the reference implementation. Data, not code. |
+| `__tests__/golden.json` | The recorded replies of the reference implementation. Test data, not code. |
 | `__tests__/` | `conformance.test.ts` and the unit tests of the provider. |
 
 Then add the provider to `BUILT_IN_PROVIDERS` in `src/providers/registry.ts` and to
@@ -60,6 +60,10 @@ export const jiraProvider: ProviderDefinition = {
 - `n8n.credentialTypes` names the credential types the service stands in for. Set
   `signingSecretField` when the trigger node checks a signature (for example `signatureSecret`
   of `slackApi`): the test chat fills that field with the secret of the tenant.
+- `n8n.mcpServers` maps the URL of each MCP server of the product to the service that answers
+  it, for example `{ 'https://mcp.linear.app/mcp': 'linear' }`. The host must be an exact host of
+  that service. A test chat sends an agent MCP server on that host to the service, and blocks an
+  MCP server on any other host.
 - `sharedHostDefault: true` makes a service answer a host that several services share, whatever
   the node. Use it only when its token is valid for each API on that host.
 - `version`: a Gym keeps the saved records of another version, or of a provider it does not
