@@ -4062,6 +4062,7 @@ useKeybindings({
 					</template>
 					<template v-if="isSafeTestingEnabled" #after-reply="{ groupId, toolCalls, complete }">
 						<AgentHeldActionsTray
+							:reply-id="groupId"
 							:actions="extractHeldActions(toolCalls)"
 							:committed="heldActionsState.committedByReply.value[groupId]"
 							:busy="heldActionsState.committingReplyId.value === groupId"
@@ -4253,6 +4254,7 @@ useKeybindings({
 							</template>
 							<template v-if="isSafeTestingEnabled" #after-reply="{ groupId, toolCalls, complete }">
 								<AgentHeldActionsTray
+									:reply-id="groupId"
 									:actions="extractHeldActions(toolCalls)"
 									:committed="heldActionsState.committedByReply.value[groupId]"
 									:busy="heldActionsState.committingReplyId.value === groupId"
@@ -4287,6 +4289,7 @@ useKeybindings({
 			:error="heldActionsState.commitError.value"
 			@confirm="heldActionsState.confirmCommit"
 			@cancel="heldActionsState.cancelConfirmModal"
+			@close-auto-focus="heldActionsState.onConfirmModalCloseAutoFocus"
 		/>
 	</div>
 </template>
